@@ -10,8 +10,12 @@ import csv
 import logging
 from pathlib import Path
 
-from .config import settings
-from .models import SHEET_HEADERS, FlatRow, flatten_claims, Claim
+try:
+    from .config import settings
+    from .models import SHEET_HEADERS, FlatRow, flatten_claims, Claim
+except ImportError:
+    from config import settings
+    from models import SHEET_HEADERS, FlatRow, flatten_claims, Claim
 
 logger = logging.getLogger(__name__)
 

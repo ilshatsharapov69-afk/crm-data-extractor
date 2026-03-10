@@ -21,7 +21,9 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
+          pip install rich
           playwright install firefox
+          playwright install-deps firefox
 
       - name: Write Google credentials
         run: echo '${{ secrets.GOOGLE_CREDENTIALS_JSON }}' > credentials.json
@@ -30,7 +32,7 @@ jobs:
         env:
           SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
         run: |
-          python -m demo.crm_extractor.main \
+          python run.py \
             --sheet-id "$SHEET_ID" \
             --credentials credentials.json \
             --csv output.csv

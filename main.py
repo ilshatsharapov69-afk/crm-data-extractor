@@ -19,9 +19,14 @@ from rich.panel import Panel
 from rich.progress import BarColumn, Progress, SpinnerColumn, TextColumn, TimeElapsedColumn
 from rich.table import Table
 
-from .config import settings
-from .scraper import run_scraper
-from .sheets_writer import write_to_csv, write_to_google_sheets
+try:
+    from .config import settings
+    from .scraper import run_scraper
+    from .sheets_writer import write_to_csv, write_to_google_sheets
+except ImportError:
+    from config import settings
+    from scraper import run_scraper
+    from sheets_writer import write_to_csv, write_to_google_sheets
 
 # Quiet logging — Rich handles display
 logging.basicConfig(

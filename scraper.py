@@ -11,8 +11,12 @@ from typing import Callable
 
 from playwright.async_api import Page, async_playwright
 
-from .config import settings
-from .models import Claim, ReferralInfo, ScheduleOfWork
+try:
+    from .config import settings
+    from .models import Claim, ReferralInfo, ScheduleOfWork
+except ImportError:
+    from config import settings
+    from models import Claim, ReferralInfo, ScheduleOfWork
 
 logger = logging.getLogger(__name__)
 
